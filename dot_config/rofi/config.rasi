@@ -1,0 +1,61 @@
+/* Keep every launcher row state visually identical. */
+* {
+    alternate-normal-background: @background;
+    alternate-normal-foreground: @foreground;
+    alternate-urgent-background: @background;
+    alternate-urgent-foreground: @foreground;
+    alternate-active-background: @background;
+    alternate-active-foreground: @foreground;
+    selected: @background;
+    selected-normal-background: @background;
+    selected-normal-foreground: @foreground;
+    selected-urgent-background: @background;
+    selected-urgent-foreground: @foreground;
+    selected-active-background: @background;
+    selected-active-foreground: @foreground;
+    active-background: @background;
+    active-foreground: @foreground;
+    urgent-background: @background;
+    urgent-foreground: @foreground;
+    urgent: @foreground;
+}
+element normal.normal {
+    background-color: @background;
+    text-color: @foreground;
+}
+element normal.urgent {
+    background-color: @background;
+    text-color: @foreground;
+}
+element normal.active {
+    background-color: @background;
+    text-color: @foreground;
+}
+element selected.normal {
+    background-color: @background;
+    text-color: @foreground;
+}
+element selected.urgent {
+    background-color: @background;
+    text-color: @foreground;
+}
+element selected.active {
+    background-color: @background;
+    text-color: @foreground;
+}
+element alternate.normal {
+    background-color: @background;
+    text-color: @foreground;
+}
+element alternate.urgent {
+    background-color: @background;
+    text-color: @foreground;
+}
+element alternate.active {
+    background-color: @background;
+    text-color: @foreground;
+}
+element urgent.normal {
+    background-color: @background;
+    text-color: @foreground;
+}

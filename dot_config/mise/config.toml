@@ -12,6 +12,8 @@ dotnet = "10.0.400"
 helm = "latest"
 kustomize = "latest"
 k9s = "latest"
+btop = "latest"
+jj = "latest"
 # k3d is supplied by the image's Podman-aware wrapper, not a mise shim.
 kubectl = "latest"
 duckdb = "latest"
