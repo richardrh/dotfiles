@@ -39,3 +39,8 @@ alias k='kubectl'
 
 # Terminal Emacs frame on the systemd user daemon (emacs.service); starts one if it isn't running.
 alias e='emacsclient -t -a ""'
+
+# Forgejo API credentials
+[ -f ~/.config/forgejo/env ] && . ~/.config/forgejo/env
+# alias mirage=mirage-agent   # disabled: shadowed the mirage CLI; run the agent as mirage-agent
+export MIRAGE_GUI_STATE_DIR=~/.local/state/mirage   # optional: GUI shares the CLI login

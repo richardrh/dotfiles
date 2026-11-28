@@ -46,6 +46,27 @@
 (after! evil
   (setq evil-insert-state-cursor 'box))
 
+;; Colored NORMAL/INSERT/VISUAL block in doom-modeline instead of a tiny icon.
+(setq doom-modeline-modal-icon nil)
+(after! evil
+  (setq evil-normal-state-tag   " NORMAL "
+        evil-insert-state-tag   " INSERT "
+        evil-visual-char-tag    " VISUAL "
+        evil-visual-line-tag    " V-LINE "
+        evil-visual-block-tag   " V-BLOCK "
+        evil-replace-state-tag  " REPLACE "
+        evil-operator-state-tag " OP "
+        evil-motion-state-tag   " MOTION "
+        evil-emacs-state-tag    " EMACS "))
+(custom-set-faces!
+  '(doom-modeline-evil-normal-state   :background "#7E9CD8" :foreground "#1F1F28" :weight bold)
+  '(doom-modeline-evil-insert-state   :background "#98BB6C" :foreground "#1F1F28" :weight bold)
+  '(doom-modeline-evil-visual-state   :background "#E6C384" :foreground "#1F1F28" :weight bold)
+  '(doom-modeline-evil-replace-state  :background "#E46876" :foreground "#1F1F28" :weight bold)
+  '(doom-modeline-evil-operator-state :background "#FFA066" :foreground "#1F1F28" :weight bold)
+  '(doom-modeline-evil-motion-state   :background "#7AA89F" :foreground "#1F1F28" :weight bold)
+  '(doom-modeline-evil-emacs-state    :background "#957FB8" :foreground "#1F1F28" :weight bold))
+
 ;; If you use `org' and don't want your org files in the default location below,
 ;; change `org-directory'. It must be set before org loads!
 (setq org-directory "~/org/")
@@ -111,6 +132,15 @@
       (doom-modeline-refresh-bars))
     (force-mode-line-update t)))
 (add-hook 'server-after-make-frame-hook #'my/refresh-doom-client-frame-ui t)
+
+;; Odin is tab-indented (odinfmt default). With `indent-tabs-mode' nil, Doom's
+;; whitespace module flags every tab with a › mark.
+(setq-hook! '(odin-mode-hook odin-ts-mode-hook) indent-tabs-mode t)
+
+;; Never draw a › glyph on tabs, in any mode.
+(after! whitespace
+  (setq whitespace-display-mappings
+        (assq-delete-all 'tab-mark whitespace-display-mappings)))
 
 ;; Generic .scm files use Gambit/Geiser; .ss and .pkg use Gerbil.
 ;; Make cmuscheme's command buffer-local before gerbil-mode assigns it.
