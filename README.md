@@ -49,8 +49,7 @@ dotfiles automatically.
 
 ### Editors
 
-Doom is the managed Emacs configuration. Its Common Lisp module uses SLY with
-SBCL; the SLY Quicklisp add-on is disabled because Quicklisp is not installed.
+Doom is the managed Emacs configuration.
 Spacemacs configurations and the `emacs-spacemacs` launcher are no longer
 managed. Removing them from this repository prevents fresh installs from
 recreating them, but does not delete existing copies or local backups on

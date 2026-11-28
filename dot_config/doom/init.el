@@ -120,7 +120,7 @@
        ;;(agda +local)     ; types of types of types of types...
        ;;beancount         ; mind the GAAP
        (cc +lsp)         ; C/C++ editing and clangd via Eglot
-       common-lisp         ; if you've seen one lisp, you've seen them all
+       ;;common-lisp       ; if you've seen one lisp, you've seen them all
        ;;coq               ; proofs-as-programs
        ;;crystal           ; ruby at the speed of c
        (csharp +lsp +tree-sitter) ; unity, .NET, and mono shenanigans

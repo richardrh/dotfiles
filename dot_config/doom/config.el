@@ -340,8 +340,3 @@
 ;;
 ;; You can also try 'gd' (or 'C-c c d') to jump to their definition and see how
 ;; they are implemented.
-;; SBCL uses SLY; its stepper dependency lives in ~/common-lisp/agnostic-lizard,
-;; which ASDF discovers automatically (no Quicklisp startup required).
-(setq! inferior-lisp-program
-       (or (executable-find "sbcl")
-           "sbcl"))
