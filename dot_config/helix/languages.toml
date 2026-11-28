@@ -36,11 +36,6 @@ auto-format = true
 language-servers = ["gopls"]
 
 [[language]]
-name = "c-sharp"
-auto-format = true
-language-servers = ["csharp-ls"]
-
-[[language]]
 name = "typescript"
 auto-format = true
 language-servers = ["typescript-language-server"]
