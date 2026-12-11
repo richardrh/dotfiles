@@ -10,3 +10,13 @@ Host ovhvps
     Port 55555
     IdentityFile ~/.ssh/id_ed25519
     IdentitiesOnly yes
+
+Host fedora-stack
+    HostName fedora
+    User rh
+    IdentityFile ~/.ssh/id_ed25519
+    IdentitiesOnly yes
+    LocalForward 127.0.0.1:8080 127.0.0.1:8080
+    LocalForward 127.0.0.1:9080 127.0.0.1:9080
+    ExitOnForwardFailure yes
+    ServerAliveInterval 30

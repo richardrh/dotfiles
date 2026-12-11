@@ -250,6 +250,32 @@
 (after! eglot
   (add-to-list 'eglot-server-programs '(typst-ts-mode . ("tinymist"))))
 
+;; SQL: sqruff lints and formats from the SQL text alone, no database needed. Dialect and rules come from the
+;; nearest sqruff config (mirage: engine/packages/mirage-analysis/.sqruff, DuckDB); without one sqruff uses ANSI.
+(after! eglot
+  (add-to-list 'eglot-server-programs '(sql-mode . ("sqruff" "lsp"))))
+
+(defun my/sql-format-before-save ()
+  "Format the buffer with sqruff when Eglot manages it."
+  (when (eglot-managed-p)
+    (eglot-format-buffer)))
+
+(defun my/sql-setup ()
+  "Start sqruff via Eglot; format on save only under a project sqruff config."
+  (when (executable-find "sqruff")
+    (eglot-ensure)
+    (when (and buffer-file-name
+               (seq-some (lambda (name) (locate-dominating-file buffer-file-name name))
+                         '(".sqruff" ".sqruff.ini" "sqruff.toml" ".sqlfluff")))
+      (add-hook 'before-save-hook #'my/sql-format-before-save nil t))))
+
+(add-hook 'sql-mode-hook #'my/sql-setup)
+
+(map! :after sql
+      :map sql-mode-map
+      :localleader
+      :desc "Format SQL" "f" #'eglot-format)
+
 ;; Render Markdown inside Emacs with EWW; refresh the preview on save.
 (after! markdown-mode
   (map! :map markdown-mode-map

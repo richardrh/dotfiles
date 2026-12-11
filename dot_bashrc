@@ -42,5 +42,7 @@ alias e='emacsclient -t -a ""'
 
 # Forgejo API credentials
 [ -f ~/.config/forgejo/env ] && . ~/.config/forgejo/env
+# Mirage local dev stack: agent model key
+[ -f ~/.config/mirage/dev.env ] && . ~/.config/mirage/dev.env
 # alias mirage=mirage-agent   # disabled: shadowed the mirage CLI; run the agent as mirage-agent
 export MIRAGE_GUI_STATE_DIR=~/.local/state/mirage   # optional: GUI shares the CLI login

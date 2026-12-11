@@ -3,3 +3,6 @@ video/mp4=org.chromium.Chromium.desktop
 
 [Added Associations]
 video/mp4=org.chromium.Chromium.desktop;
+image/png=org.photoqt.PhotoQt.desktop;imv.desktop;
+application/pdf=org.chromium.Chromium.desktop;
+image/webp=org.photoqt.PhotoQt.desktop;
