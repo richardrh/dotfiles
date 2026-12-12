@@ -366,3 +366,8 @@
 ;;
 ;; You can also try 'gd' (or 'C-c c d') to jump to their definition and see how
 ;; they are implemented.
+
+;; Toggle LSP inlay hints (zls type/parameter hints) with SPC t h.
+(after! eglot
+  (map! :leader
+        :desc "Inlay hints" "t h" #'eglot-inlay-hints-mode))
